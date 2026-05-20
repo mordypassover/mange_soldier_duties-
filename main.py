@@ -13,10 +13,11 @@ def show_menu() -> None:
           "____________________________________\n"
           "to add soldier enter 1\n"
           "to remove soldier enter 2\n"
-          "to see soldiers list enter 3\n"
-          "to see soldier duty and status enter 4\n"
-          "to change soldier status enter 5\n"
-          "to exit enter 6 \n")
+          "to view soldiers list enter 3\n"
+          "to add duty enter 4\n"
+          "to update soldier status enter 5\n"
+          "to view soldier duty and status 6\n"
+          "to exit enter 7 or exit\n")
 
 
 def get_user_choice() -> str:
