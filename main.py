@@ -9,7 +9,14 @@ def show_menu() -> None:
     הפרדה בין הצגת התפריט לבין הלוגיקה העסקית.
     אם נרצה לשנות את התצוגה, נשנה רק כאן.
     """
-    pass
+    print("============= welcome! =============\n"
+          "____________________________________\n"
+          "to add soldier enter 1\n"
+          "to remove soldier enter 2\n"
+          "to see soldiers list enter 3\n"
+          "to see soldier duty and status enter 4\n"
+          "to change soldier status enter 5\n"
+          "to exit enter 6 \n")
 
 
 def get_user_choice() -> str:
