@@ -124,6 +124,22 @@ def handle_view_soldier_duties() -> None:
     pass
 
 
+def handel_routing(choice):
+    # routs to wanted func
+    if choice == '1':
+        handle_add_soldier()
+    elif choice == '2':
+        handle_remove_soldier()
+    elif choice == '3':
+        handle_view_soldiers()
+    elif choice == '4':
+        handle_add_duty()
+    elif choice == '5':
+        handle_update_duty_status()
+    elif choice == '6':
+        handle_view_soldier_duties()
+
+
 def main() -> None:
     """
     הפונקציה הראשית של התוכנית.
