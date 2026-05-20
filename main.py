@@ -38,6 +38,14 @@ def get_user_choice() -> str:
     return user_input
 
 
+def handle_user_choice():
+    #returns user input if valid else None
+    try:
+        user_input = get_user_choice()
+    except ValueError as a:
+        print(a)
+
+
 def handle_add_soldier() -> None:
     """
     מטפלת בתהליך הוספת חייל חדש.
