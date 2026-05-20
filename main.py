@@ -30,7 +30,7 @@ def get_user_choice() -> str:
     הפרדת קבלת קלט מהמשתמש מהלוגיקה של עיבוד הבחירה.
     מאפשר להחליף את שיטת הקלט בעתיד (למשל, GUI).
     """
-    pass
+    return input("please enter your choice: ")
 
 
 def handle_add_soldier() -> None:
