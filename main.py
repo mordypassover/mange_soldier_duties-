@@ -30,8 +30,12 @@ def get_user_choice() -> str:
     למה הפונקציה קיימת:
     הפרדת קבלת קלט מהמשתמש מהלוגיקה של עיבוד הבחירה.
     מאפשר להחליף את שיטת הקלט בעתיד (למשל, GUI).
+    raises ValueError if input not valid
     """
-    return input("please enter your choice: ")
+    user_input=input("please enter your choice: ")
+    if user_input not in '1234567':
+        raise ValueError("input not valid")
+    return user_input
 
 
 def handle_add_soldier() -> None:
