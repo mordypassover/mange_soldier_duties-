@@ -40,7 +40,7 @@ def add_duty_to_soldier(soldier_id: int, duty_name: str, day: str, soldiers_list
 
 
 
-def update_duty_status(soldier_id: int, duty_name: str, new_status: str) -> None:
+def update_duty_status(soldier_id: int, duty_name: str, new_status: str, soldier_list) -> None:
     """
     מעדכנת את הסטטוס של תורנות.
 
@@ -64,7 +64,22 @@ def update_duty_status(soldier_id: int, duty_name: str, new_status: str) -> None
     מבצעת בדיקות ומעדכנת את הסטטוס.
     זורקת exceptions במקרה של שגיאה במקום להחזיר False.
     """
-    pass
+
+    soldier = utils.find_soldier_by_id(soldier_id, soldier_list)
+
+    if not utils.is_valid_status(new_status):
+        raise ValueError("not valid duty status")
+
+    if not soldier:
+        raise KeyError("soldier not found")
+
+    duties = soldier["duties"]
+    for duty in duties:
+            if duty["name"] == duty_name:
+                duty["status"] = new_status
+                return
+
+    raise KeyError("duty not found")
 
 
 def get_soldier_duties(soldier_id: int) -> list:
