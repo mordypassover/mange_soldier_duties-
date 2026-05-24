@@ -73,7 +73,7 @@ def is_valid_status(status: str) -> bool:
     גם מקל על שינוי הסטטוסים החוקיים בעתיד.
     פונקציות validation מחזירות bool ולא זורקות exceptions.
     """
-    pass
+    return status in {"pending", "completed", "missed"}
 
 
 def is_valid_name(name: str) -> bool:
