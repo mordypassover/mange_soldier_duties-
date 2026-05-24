@@ -90,7 +90,7 @@ def handle_remove_soldier(soldiers_list) -> None:
         print(a)
 
 
-def handle_view_soldiers() -> None:
+def handle_view_soldiers(soldiers_list) -> None:
     """
     מטפלת בתהליך הצגת כל החיילים.
     קוראת לפונקציה המתאימה ומציגה את התוצאה.
@@ -101,7 +101,7 @@ def handle_view_soldiers() -> None:
     למה הפונקציה קיימת:
     הפרדה בין קבלת הנתונים לבין הצגתם.
     """
-    pass
+    print(soldier_manager.get_all_soldiers(soldiers_list))
 
 
 def handle_add_duty() -> None:
