@@ -20,7 +20,7 @@ def find_soldier_by_id(soldier_id: int, soldier_list) -> dict | None:
     """
     for soldier in soldier_list:
         if soldier["id"] == soldier_id:
-            return soldier
+            return dict(soldier)
 
     return
 
@@ -45,7 +45,11 @@ def find_duty_by_name(duties: list, duty_name: str) -> dict | None:
     הפרדה של לוגיקת החיפוש למקום אחד.
     מחזירה None במקום לזרוק exception - מאפשרת גמישות.
     """
-    pass
+    for duty in duties:
+        if duty["name"] == duty_name:
+            return dict(duty)
+
+    return
 
 
 def is_valid_status(status: str) -> bool:
