@@ -157,7 +157,7 @@ def handle_view_soldier_duties(soldiers_list) -> None:
     """
     soldier_id = int(input("enter wanted id: "))
     try:
-        duty_manager.get_soldier_duties(soldier_id, soldiers_list)
+        print(duty_manager.get_soldier_duties(soldier_id, soldiers_list))
     except KeyError as a:
         print(a)
 
