@@ -39,9 +39,11 @@ def get_user_choice() -> str:
 
 
 def handle_user_choice():
-    #returns user input if valid else None
+    """
+    returns user input if valid else None
+    """
     try:
-        user_input = get_user_choice()
+        return get_user_choice()
     except ValueError as a:
         print(a)
 
@@ -146,7 +148,9 @@ def handel_routing(choice):
         handle_update_duty_status()
     elif choice == '6':
         handle_view_soldier_duties()
-
+    elif choice == '7' or choice == 'exit':
+        return False
+    return True
 
 def main() -> None:
     """
@@ -159,4 +163,12 @@ def main() -> None:
     למה הפונקציה קיימת:
     נקודת הכניסה לתוכנית. מנהלת את הזרימה הראשית.
     """
-    pass
+
+    soldiers_list=[]
+
+    run_flag = True
+
+    while run_flag:
+        show_menu()
+        user_choice = handle_user_choice()
+        run_flag = handel_routing(user_choice)
