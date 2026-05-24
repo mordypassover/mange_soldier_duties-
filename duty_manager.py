@@ -82,7 +82,7 @@ def update_duty_status(soldier_id: int, duty_name: str, new_status: str, soldier
     raise KeyError("duty not found")
 
 
-def get_soldier_duties(soldier_id: int) -> list:
+def get_soldier_duties(soldier_id: int, soldier_list) -> list:
     """
     מחזירה את רשימת התורנויות של חייל.
 
@@ -103,5 +103,11 @@ def get_soldier_duties(soldier_id: int) -> list:
     מפרידה בין הנתונים לבין הגישה אליהם.
     זורקת exception אם החייל לא קיים (במקום להחזיר רשימה ריקה).
     """
-    pass
+
+    soldier = utils.find_soldier_by_id(soldier_id, soldier_list)
+    if not soldier :
+        raise KeyError("soldier not found")
+
+    return soldier["duties"]
+
 
