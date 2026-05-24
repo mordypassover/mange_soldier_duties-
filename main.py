@@ -1,4 +1,5 @@
 import soldier_manager
+import duty_manager
 
 
 def show_menu() -> None:
@@ -104,7 +105,7 @@ def handle_view_soldiers(soldiers_list) -> None:
     print(soldier_manager.get_all_soldiers(soldiers_list))
 
 
-def handle_add_duty() -> None:
+def handle_add_duty(soldiers_list) -> None:
     """
     מטפלת בתהליך הוספת תורנות לחייל.
     מקבלת קלט מהמשתמש וקוראת לפונקציות המתאימות.
@@ -115,7 +116,13 @@ def handle_add_duty() -> None:
     למה הפונקציה קיימת:
     הפרדה בין UI לבין לוגיקה עסקית.
     """
-    pass
+    soldier_id = int(input("enter wanted id: "))
+    duty_name = input("enter duty: ")
+    day =  input("enter day: ")
+    try:
+        duty_manager.add_duty_to_soldier(soldier_id, duty_name, day, soldiers_list)
+    except (ValueError, KeyError) as a:
+        print(a)
 
 
 def handle_update_duty_status() -> None:
@@ -151,11 +158,11 @@ def handel_routing(choice, soldiers_list):
     if choice == '1':
         handle_add_soldier(soldiers_list)
     elif choice == '2':
-        handle_remove_soldier()
+        handle_remove_soldier(soldiers_list)
     elif choice == '3':
-        handle_view_soldiers()
+        handle_view_soldiers(soldiers_list)
     elif choice == '4':
-        handle_add_duty()
+        handle_add_duty(soldiers_list)
     elif choice == '5':
         handle_update_duty_status()
     elif choice == '6':
