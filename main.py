@@ -72,7 +72,7 @@ def handle_add_soldier(soldiers_list) -> None:
         print(a)
 
 
-def handle_remove_soldier() -> None:
+def handle_remove_soldier(soldiers_list) -> None:
     """
     מטפלת בתהליך הסרת חייל.
     מקבלת קלט מהמשתמש וקוראת לפונקציות המתאימות.
@@ -83,7 +83,11 @@ def handle_remove_soldier() -> None:
     למה הפונקציה קיימת:
     הפרדה בין UI לבין לוגיקה עסקית.
     """
-    pass
+    remove_id = int(input("enter id to remove: "))
+    try:
+        soldier_manager.remove_soldier(remove_id,soldiers_list)
+    except KeyError as a:
+        print(a)
 
 
 def handle_view_soldiers() -> None:
