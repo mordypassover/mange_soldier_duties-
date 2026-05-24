@@ -1,7 +1,7 @@
 import utils
 
 
-def add_soldier(soldier_id: int, name: str, soldiers_list) -> None:
+def add_soldier(soldier_id: int, name: str, soldiers_list: list) -> None:
     """
     מוסיפה חייל חדש למערכת.
 
@@ -25,23 +25,23 @@ def add_soldier(soldier_id: int, name: str, soldiers_list) -> None:
     זורקת exceptions במקרה של שגיאה במקום להחזיר False.
     """
     if soldier_id in soldiers_list:
-        raise ValueError("Soldier ID already exists")
+        raise ValueError("soldier id already exists")
 
     elif not utils.is_valid_name(name):
-        raise ValueError("Invalid soldier name")
+        raise ValueError("invalid soldier name")
 
     else:
         soldiers_list.append({"id": soldier_id, "name": name, "duties": [] })
 
 
-def remove_soldier(soldier_id: int) -> None:
+def remove_soldier(soldier_id: int, soldiers_list: list) -> None:
     """
     מסירה חייל מהמערכת לפי id.
 
     סוג: לוגיקה עסקית (Business Logic)
 
     מקבלת:
-        soldier_id (int): מספר אישי של החייל
+        soldier_id (int), soldiers_list (list)  : מספר אישי של החייל ורשימת החיילים
 
     מחזירה:
         None - הפונקציה מסירה את החייל או זורקת exception
@@ -54,10 +54,15 @@ def remove_soldier(soldier_id: int) -> None:
     מבצעת בדיקת קיום ומסירה מהנתונים.
     זורקת exception במקרה שהחייל לא קיים.
     """
-    pass
+    for soldier in soldiers_list:
+            if soldier["id"] == soldier_id:
+                soldiers_list.remove(soldier)
+                return
+
+    raise KeyError(f"soldier id - {soldier_id} not found")
 
 
-def get_all_soldiers() -> list:
+def get_all_soldiers(soldiers_list: list) -> list:
     """
     מחזירה את רשימת כל החיילים במערכת.
 
@@ -75,5 +80,5 @@ def get_all_soldiers() -> list:
     גישה לנתונים בצורה מבוקרת.
     מאפשר לקבל את הנתונים מבלי לגשת ישירות למשתנה הגלובלי.
     """
-    pass
+    return soldiers_list
 
