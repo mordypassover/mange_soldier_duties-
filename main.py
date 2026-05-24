@@ -125,7 +125,7 @@ def handle_add_duty(soldiers_list) -> None:
         print(a)
 
 
-def handle_update_duty_status() -> None:
+def handle_update_duty_status(soldiers_list) -> None:
     """
     מטפלת בתהליך עדכון סטטוס תורנות.
     מקבלת קלט מהמשתמש וקוראת לפונקציות המתאימות.
@@ -136,7 +136,13 @@ def handle_update_duty_status() -> None:
     למה הפונקציה קיימת:
     הפרדה בין UI לבין לוגיקה עסקית.
     """
-    pass
+    soldier_id = int(input("enter wanted id: "))
+    duty_name = input("enter duty: ")
+    new_status = input("enter new status: ")
+    try:
+        duty_manager.update_duty_status(soldier_id, duty_name, new_status, soldiers_list)
+    except  (ValueError, KeyError) as a:
+        print(a)
 
 
 def handle_view_soldier_duties() -> None:
