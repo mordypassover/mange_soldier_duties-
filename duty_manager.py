@@ -25,7 +25,7 @@ def add_duty_to_soldier(soldier_id: int, duty_name: str, day: str, soldiers_list
     מבצעת בדיקות ומוסיפה תורנות לחייל.
     זורקת exceptions במקרה של שגיאה במקום להחזיר False.
     """
-    if utils.is_valid_day(day):
+    if not utils.is_valid_day(day):
         raise ValueError("not valid day")
 
     soldier = utils.find_soldier_by_id(soldier_id,soldiers_list)
