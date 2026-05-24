@@ -1,4 +1,4 @@
-def find_soldier_by_id(soldier_id: int) -> dict | None:
+def find_soldier_by_id(soldier_id: int, soldier_list) -> dict | None:
     """
     מחפשת חייל לפי id ומחזירה אותו.
 
@@ -18,7 +18,11 @@ def find_soldier_by_id(soldier_id: int) -> dict | None:
     יש פונקציה אחת שעושה את זה.
     מחזירה None במקום לזרוק exception - מאפשרת גמישות.
     """
-    pass
+    for soldier in soldier_list:
+        if soldier["id"] == soldier_id:
+            return soldier
+
+    return
 
 
 def find_duty_by_name(duties: list, duty_name: str) -> dict | None:
