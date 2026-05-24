@@ -145,7 +145,7 @@ def handle_update_duty_status(soldiers_list) -> None:
         print(a)
 
 
-def handle_view_soldier_duties() -> None:
+def handle_view_soldier_duties(soldiers_list) -> None:
     """
     מטפלת בתהליך הצגת תורנויות של חייל.
     מקבלת קלט מהמשתמש וקוראת לפונקציות המתאימות.
@@ -156,7 +156,11 @@ def handle_view_soldier_duties() -> None:
     למה הפונקציה קיימת:
     הפרדה בין UI לבין לוגיקה עסקית.
     """
-    pass
+    soldier_id = int(input("enter wanted id: "))
+    try:
+        duty_manager.get_soldier_duties(soldier_id, soldiers_list)
+    except KeyError as a:
+        print(a)
 
 
 def handel_routing(choice, soldiers_list):
@@ -170,9 +174,9 @@ def handel_routing(choice, soldiers_list):
     elif choice == '4':
         handle_add_duty(soldiers_list)
     elif choice == '5':
-        handle_update_duty_status()
+        handle_update_duty_status(soldiers_list)
     elif choice == '6':
-        handle_view_soldier_duties()
+        handle_view_soldier_duties(soldiers_list)
     elif choice == '7' or choice == 'exit':
         return False
     return True
