@@ -1,4 +1,7 @@
-def add_duty_to_soldier(soldier_id: int, duty_name: str, day: str) -> None:
+import utils
+
+
+def add_duty_to_soldier(soldier_id: int, duty_name: str, day: str, soldiers_list) -> None:
     """
     מוסיפה תורנות חדשה לחייל.
 
@@ -22,7 +25,19 @@ def add_duty_to_soldier(soldier_id: int, duty_name: str, day: str) -> None:
     מבצעת בדיקות ומוסיפה תורנות לחייל.
     זורקת exceptions במקרה של שגיאה במקום להחזיר False.
     """
-    pass
+    if utils.is_valid_day(day):
+        raise ValueError("not valid day")
+
+    soldier = utils.find_soldier_by_id(soldier_id,soldiers_list)
+    if soldier is None:
+        raise KeyError(f"soldier id - {soldier_id} not found")
+
+    for duty in soldier["duties"]:
+        if duty["name"] == duty_name:
+            raise ValueError("duty already exists")
+    soldier["duties"].append({"name": duty_name, "day": day, "status": "pending"
+})
+
 
 
 def update_duty_status(soldier_id: int, duty_name: str, new_status: str) -> None:
