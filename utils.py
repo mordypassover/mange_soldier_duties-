@@ -121,7 +121,10 @@ def soldier_has_duty(soldier: dict, duty_name: str) -> bool:
     הפרדה של הלוגיקה למקום אחד.
     פונקציות validation מחזירות bool ולא זורקות exceptions.
     """
-    pass
+    for duty in soldier["duties"]:
+        if duty["name"] == duty_name:
+            return True
+    return False
 
 
 def is_valid_day(day: str) -> bool:
