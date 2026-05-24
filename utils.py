@@ -20,7 +20,7 @@ def find_soldier_by_id(soldier_id: int, soldier_list) -> dict | None:
     """
     for soldier in soldier_list:
         if soldier["id"] == soldier_id:
-            return dict(soldier)
+            return soldier
 
     return
 

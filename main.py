@@ -41,7 +41,7 @@ def get_user_choice() -> str:
     return user_input
 
 
-def handle_user_choice():
+def handle_user_choice() -> str | None:
     """
     returns user input if valid else None
     """
@@ -162,7 +162,7 @@ def handle_view_soldier_duties(soldiers_list) -> None:
         print(a)
 
 
-def handel_routing(choice, soldiers_list):
+def handel_routing(choice, soldiers_list) -> bool:
     # routs to wanted func
     if choice == '1':
         handle_add_soldier(soldiers_list)
@@ -201,6 +201,7 @@ def main() -> None:
         show_menu()
         user_choice = handle_user_choice()
         run_flag = handel_routing(user_choice, soldiers_list)
+
 
 if __name__ == "__main__":
     main()
