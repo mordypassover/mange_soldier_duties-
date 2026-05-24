@@ -1,3 +1,6 @@
+import soldier_manager
+
+
 def show_menu() -> None:
     """
     מציגה את התפריט הראשי למשתמש.
@@ -48,7 +51,7 @@ def handle_user_choice():
         print(a)
 
 
-def handle_add_soldier() -> None:
+def handle_add_soldier(soldiers_list) -> None:
     """
     מטפלת בתהליך הוספת חייל חדש.
     מקבלת קלט מהמשתמש וקוראת לפונקציות המתאימות.
@@ -61,7 +64,12 @@ def handle_add_soldier() -> None:
     main.py אחראי על אינטראקציה עם המשתמש,
     soldier_manager.py אחראי על הלוגיקה.
     """
-    pass
+    new_id = int(input("enter new id: "))
+    name = input("enter soldiers name: ")
+    try:
+        soldier_manager.add_soldier(new_id, name, soldiers_list)
+    except ValueError as a:
+        print(a)
 
 
 def handle_remove_soldier() -> None:
@@ -134,10 +142,10 @@ def handle_view_soldier_duties() -> None:
     pass
 
 
-def handel_routing(choice):
+def handel_routing(choice, soldiers_list):
     # routs to wanted func
     if choice == '1':
-        handle_add_soldier()
+        handle_add_soldier(soldiers_list)
     elif choice == '2':
         handle_remove_soldier()
     elif choice == '3':
@@ -151,6 +159,7 @@ def handel_routing(choice):
     elif choice == '7' or choice == 'exit':
         return False
     return True
+
 
 def main() -> None:
     """
@@ -171,4 +180,4 @@ def main() -> None:
     while run_flag:
         show_menu()
         user_choice = handle_user_choice()
-        run_flag = handel_routing(user_choice)
+        run_flag = handel_routing(user_choice, soldiers_list)
