@@ -1,3 +1,5 @@
+#git_repo - https://github.com/mordypassover/mange_soldier_duties-.git
+
 import soldier_manager
 import duty_manager
 
