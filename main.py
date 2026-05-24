@@ -13,15 +13,14 @@ def show_menu() -> None:
     הפרדה בין הצגת התפריט לבין הלוגיקה העסקית.
     אם נרצה לשנות את התצוגה, נשנה רק כאן.
     """
-    print("============= welcome! =============\n"
-          "____________________________________\n"
+    print(
           "to add soldier enter 1\n"
           "to remove soldier enter 2\n"
           "to view soldiers list enter 3\n"
           "to add duty enter 4\n"
           "to update soldier status enter 5\n"
           "to view soldier duty and status 6\n"
-          "to exit enter 7 or exit\n")
+          "to exit enter 7 \n")
 
 
 def get_user_choice() -> str:
@@ -37,7 +36,7 @@ def get_user_choice() -> str:
     raises ValueError if input not valid
     """
     user_input=input("please enter your choice: ")
-    if user_input not in '1234567':
+    if user_input not in '1234567' :
         raise ValueError("input not valid")
     return user_input
 
@@ -177,7 +176,7 @@ def handel_routing(choice, soldiers_list):
         handle_update_duty_status(soldiers_list)
     elif choice == '6':
         handle_view_soldier_duties(soldiers_list)
-    elif choice == '7' or choice == 'exit':
+    elif choice == '7' :
         return False
     return True
 
@@ -202,3 +201,6 @@ def main() -> None:
         show_menu()
         user_choice = handle_user_choice()
         run_flag = handel_routing(user_choice, soldiers_list)
+
+if __name__ == "__main__":
+    main()
