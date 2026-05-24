@@ -1,4 +1,7 @@
-def add_soldier(soldier_id: int, name: str) -> None:
+import utils
+
+
+def add_soldier(soldier_id: int, name: str, soldiers_list) -> None:
     """
     מוסיפה חייל חדש למערכת.
 
@@ -21,7 +24,14 @@ def add_soldier(soldier_id: int, name: str) -> None:
     לא מטפלת בקלט/פלט - רק בלוגיקה.
     זורקת exceptions במקרה של שגיאה במקום להחזיר False.
     """
-    pass
+    if soldier_id in soldiers_list:
+        raise ValueError("Soldier ID already exists")
+
+    elif not utils.is_valid_name(name):
+        raise ValueError("Invalid soldier name")
+
+    else:
+        soldiers_list.append({"id": soldier_id, "name": name, "duties": [] })
 
 
 def remove_soldier(soldier_id: int) -> None:
