@@ -97,7 +97,7 @@ def is_valid_name(name: str) -> bool:
     בעתיד אפשר להוסיף בדיקות נוספות (אורך מינימלי, תווים חוקיים).
     פונקציות validation מחזירות bool ולא זורקות exceptions.
     """
-    pass
+    return name != ""
 
 
 def soldier_has_duty(soldier: dict, duty_name: str) -> bool:
