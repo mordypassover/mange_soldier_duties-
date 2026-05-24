@@ -24,7 +24,8 @@ def add_soldier(soldier_id: int, name: str, soldiers_list: list) -> None:
     לא מטפלת בקלט/פלט - רק בלוגיקה.
     זורקת exceptions במקרה של שגיאה במקום להחזיר False.
     """
-    if soldier_id in soldiers_list:
+
+    if utils.find_soldier_by_id(soldier_id, soldiers_list):
         raise ValueError("soldier id already exists")
 
     elif not utils.is_valid_name(name):
@@ -55,7 +56,7 @@ def remove_soldier(soldier_id: int, soldiers_list: list) -> None:
     זורקת exception במקרה שהחייל לא קיים.
     """
     for soldier in soldiers_list:
-            if soldier["id"] == soldier_id:
+            if utils.find_soldier_by_id(soldier_id, soldiers_list):
                 soldiers_list.remove(soldier)
                 return
 
